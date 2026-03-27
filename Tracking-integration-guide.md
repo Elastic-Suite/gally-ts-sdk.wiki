@@ -19,7 +19,7 @@ This approach is similar to Google Analytics or Matomo: a small inline stub is p
 <body> renders — page is fully interactive
 │
 ├── Code pushes events anytime
-│   └── GallyEvent.push({...}) → localStorage queue
+│   └── gallyEvent.push({...}) → localStorage queue
 │
 SDK finishes downloading
 │
