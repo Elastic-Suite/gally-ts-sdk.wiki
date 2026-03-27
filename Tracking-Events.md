@@ -7,7 +7,7 @@ The Gally SDK tracks user interactions throughout the shopping journey via a sin
 - **Automatic session management** — `sessionUid` (session cookie) and `sessionVid` (long-term cookie) are generated and persisted automatically. You never need to pass them.
 - **Automatic context inference** — after a category view or search event, the SDK stores the context in `sessionStorage` and silently applies it to all subsequent events. You only declare the context once.
 
-For how to integrate the tracker on your page, see the [Integration Guide](./Tracking-Integration.md).
+For how to integrate the tracker on your page, see the [Integration Guide](tracking-integration-guide).
 
 ---
 
