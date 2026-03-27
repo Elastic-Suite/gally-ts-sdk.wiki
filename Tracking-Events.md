@@ -4,6 +4,11 @@
 
 The Gally SDK provides comprehensive tracking capabilities to monitor user interactions throughout the shopping journey. This guide covers all event types and their required formats.
 
+## Integration
+
+For how to integrate the tracking SDK on a React or using JS:
+[Integration guide](tracking-integration-guide)
+
 ## Event Types
 
 ### 1. View Events
