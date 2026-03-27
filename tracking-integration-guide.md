@@ -121,5 +121,5 @@ await tracker.push({
 
 ## Related
 
-- [Tracking Events Guide](./Tracking-Events.md) — full API reference for `TrackingEventManager`
-- [Configuration Guide](./Configuration.md) — all configuration options
+- [Tracking Events Guide](tracking-events) — full API reference for `TrackingEventManager`
+- [Configuration Guide](configuration) — all configuration options
