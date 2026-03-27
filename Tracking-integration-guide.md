@@ -42,7 +42,7 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
   const STORAGE_KEY = 'gally-event-queue'
   const SDK_URL     = 'https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js'
   ;(function(w,d,k,b,u){
-    if(w.GallyEvent)return
+    if(w.gallyEvent)return
     w.GallyEvent={push:function(i){try{const r=localStorage.getItem(k),c=r?JSON.parse(r):[];c.push(i);localStorage.setItem(k,JSON.stringify(c))}catch(_){}}}
     const g=d.createElement('script'),s=d.scripts[0];g.async=1;g.src=u;g.onload=function(){w.gallyEvent.init({baseUri:b})};s.parentNode.insertBefore(g,s)
   })(window,document,STORAGE_KEY,BASE_URI,SDK_URL)
