@@ -229,7 +229,7 @@ Context is stored in `sessionStorage` and persists across page navigations withi
 
 | Cookie | Type | Lifetime | Description |
 |---|---|---|---|
-| `gally-session-uid` | Session cookie | Until browser closes | Unique ID for the current browsing session |
+| `gally-session-uid` | Session cookie | 1 hour | Unique ID for the current browsing session |
 | `gally-session-vid` | Persistent cookie | 1 year | Unique ID for the visitor across sessions |
 
 Both are created on the first tracked event and never need to be passed manually.
