@@ -12,7 +12,7 @@ This approach is similar to Google Analytics or Matomo: a small inline stub is p
 <head> parses
 │
 ├── Inline stub runs synchronously
-│   └── window.GallyEvent = { push: writeToLocalStorage }
+│   └── window.gallyEvent = { push: writeToLocalStorage }
 │
 ├── SDK script tag injected → starts downloading (non-blocking)
 │
@@ -61,13 +61,13 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
 
 ## Pushing Events
 
-Call `window.GallyEvent.push()` anywhere on the page, at any time — before or after the SDK loads.
+Call `window.gallyEvent.push()` anywhere on the page, at any time — before or after the SDK loads.
 
 ### View event
 
 ```html
 <script>
-  window.GallyEvent.push({
+  window.gallyEvent.push({
     eventType: 'view',
     metadataCode: 'category',
     localizedCatalogCode: 'en_US',
@@ -76,89 +76,6 @@ Call `window.GallyEvent.push()` anywhere on the page, at any time — before or 
 </script>
 ```
 
-### Search event
-
-```html
-<script>
-  window.GallyEvent.push({
-    eventType: 'search',
-    metadataCode: 'product',
-    localizedCatalogCode: 'en_US',
-    payload: JSON.stringify({ query: 'running shoes' }),
-  })
-</script>
-```
-
-### Display event (product list impression)
-
-```html
-<script>
-  window.GallyEvent.push({
-    eventType: 'display',
-    metadataCode: 'product',
-    localizedCatalogCode: 'en_US',
-    contextType: 'category',
-    contextCode: 'cat_shoes',
-    payload: JSON.stringify({
-      items: [
-        { entityCode: 'SKU-001', display: { position: 0 } },
-        { entityCode: 'SKU-002', display: { position: 1 } },
-      ],
-    }),
-  })
-</script>
-```
-
-### Add to cart event
-
-```html
-<script>
-  window.GallyEvent.push({
-    eventType: 'add_to_cart',
-    metadataCode: 'product',
-    localizedCatalogCode: 'en_US',
-    entityCode: 'SKU-001',
-    payload: JSON.stringify({ cart: { qty: 1 } }),
-  })
-</script>
-```
-
-### Order event
-
-```html
-<script>
-  window.GallyEvent.push({
-    eventType: 'order',
-    metadataCode: 'product',
-    localizedCatalogCode: 'en_US',
-    payload: JSON.stringify({
-      order: { id: 'ORD-42', items: [{ sku: 'SKU-001', qty: 2 }] },
-    }),
-  })
-</script>
-```
-
----
-
-## Event Fields
-
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `eventType` | `string` | ✅ | One of `view`, `display`, `search`, `add_to_cart`, `order` |
-| `metadataCode` | `string` | ✅ | The metadata entity type (e.g. `product`, `category`) |
-| `localizedCatalogCode` | `string` | ✅ | Localized catalog code (e.g. `en_US`) |
-| `entityCode` | `string` | | Identifier of the specific entity (e.g. product SKU, category code) |
-| `contextType` | `string` | | Context type providing the event (e.g. `category`, `search`) |
-| `contextCode` | `string` | | Context identifier matching `contextType` |
-| `sourceEventType` | `string` | | Event type of the source context |
-| `sourceMetadataCode` | `string` | | Metadata code of the source context |
-| `payload` | `string` | | JSON-encoded additional data specific to the event type |
-| `sessionUid` | `string` | | Session unique ID — auto-generated from cookie if omitted |
-| `sessionVid` | `string` | | Visitor unique ID — auto-generated from cookie if omitted |
-
-> **Note:** `sessionUid` and `sessionVid` are automatically populated by `TrackingEventManager` from cookies when events are replayed. You do not need to set them manually in the snippet.
-
----
 
 ## Self-Hosting the SDK Bundle
 
