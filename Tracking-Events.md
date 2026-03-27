@@ -2,32 +2,46 @@
 
 ## Overview
 
-The Gally SDK provides comprehensive tracking capabilities to monitor user interactions throughout the shopping journey. This guide covers all event types and their required formats.
+The Gally SDK tracks user interactions throughout the shopping journey via a single `push()` method. Two key features keep event calls minimal:
 
-## Integration
+- **Automatic session management** — `sessionUid` (session cookie) and `sessionVid` (long-term cookie) are generated and persisted automatically. You never need to pass them.
+- **Automatic context inference** — after a category view or search event, the SDK stores the context in `sessionStorage` and silently applies it to all subsequent events. You only declare the context once.
 
-For how to integrate the tracking SDK on a React or using JS:
-[Integration guide](tracking-integration-guide)
+For how to integrate the tracker on your page, see the [Integration Guide](./Tracking-Integration.md).
+
+---
+
+## Initialization
+
+```typescript
+import { TrackingEventManager, TrackingEventType } from '@gally/sdk/browser'
+
+const tracker = TrackingEventManager.init({
+  baseUri: 'https://your-gally-instance.com/api',
+})
+```
+
+`init()` is a singleton — calling it multiple times always returns the same instance. The tracker is also available globally as `window.gallyEvent` after the first call.
+
+---
 
 ## Event Types
 
-### 1. View Events
+### 1. View — Category
 
-Track page views (categories or products).
+Viewing a category page sets the context for all subsequent events in the session.
 
-#### Category View
 ```typescript
-await trackingManager.pushViewEvent({
+await tracker.push({
+  eventType: TrackingEventType.VIEW,
   metadataCode: 'category',
   localizedCatalogCode: 'my_shop_fr',
   entityCode: 'cat_shoes',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
   payload: JSON.stringify({
     product_list: {
-      item_count: 5,
+      item_count: 24,
       current_page: 1,
-      page_count: 1,
+      page_count: 3,
       sort_order: 'position',
       sort_direction: 'asc',
       filters: [],
@@ -36,64 +50,64 @@ await trackingManager.pushViewEvent({
 })
 ```
 
-#### Product View
-```typescript
-await trackingManager.pushViewEvent({
-  metadataCode: 'product',
-  localizedCatalogCode: 'my_shop_fr',
-  entityCode: 'PROD-001',
-  sourceEventType: TrackingEventType.SEARCH,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
-})
-```
+> After this call, `contextType: 'category'` and `contextCode: 'cat_shoes'` are automatically applied to all following events.
 
-### 2. Display Events
+---
 
-Track when products are shown in lists (category pages, search results).
+### 2. Display
+
+Track the list of products rendered on screen. Context is injected automatically.
 
 ```typescript
-await trackingManager.pushDisplayEvent({
+await tracker.push({
+  eventType: TrackingEventType.DISPLAY,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  sourceEventType: TrackingEventType.VIEW,
-  sourceMetadataCode: 'category',
-  contextType: 'category',
-  contextCode: 'cat_shoes',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
   payload: JSON.stringify({
     items: [
-      { entityCode: 'PROD-001', display: { position: 1 } },
-      { entityCode: 'PROD-002', display: { position: 2 } },
-      { entityCode: 'PROD-003', display: { position: 3 } },
+      { entityCode: 'PROD-001', display: { position: 0 } },
+      { entityCode: 'PROD-002', display: { position: 1 } },
+      { entityCode: 'PROD-003', display: { position: 2 } },
     ],
   }),
 })
 ```
 
-### 3. Search Events
+---
 
-Track search queries with optional result metadata.
+### 3. View — Product
+
+Context from the previous category view or search is applied automatically.
 
 ```typescript
-await trackingManager.pushSearchEvent({
+await tracker.push({
+  eventType: TrackingEventType.VIEW,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
+  entityCode: 'PROD-001',
+})
+```
+
+---
+
+### 4. Search
+
+A search event sets the context for all subsequent events (`contextType: 'search'`, `contextCode: <query>`).
+
+```typescript
+await tracker.push({
+  eventType: TrackingEventType.SEARCH,
+  metadataCode: 'product',
+  localizedCatalogCode: 'my_shop_fr',
   payload: JSON.stringify({
     search_query: {
       is_spellchecked: false,
-      query_text: 'shoes',
+      query_text: 'running shoes',
     },
     product_list: {
-      item_count: 5,
+      item_count: 12,
       current_page: 1,
-      page_count: 1,
+      page_count: 2,
       sort_order: 'relevance',
       sort_direction: 'desc',
       filters: [],
@@ -102,267 +116,218 @@ await trackingManager.pushSearchEvent({
 })
 ```
 
-### 4. Add to Cart Events
+---
 
-Track when products are added to the shopping cart.
+### 5. Add to Cart
 
 ```typescript
-await trackingManager.pushAddToCartEvent({
+await tracker.push({
+  eventType: TrackingEventType.ADD_TO_CART,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
   entityCode: 'PROD-001',
-  sourceEventType: TrackingEventType.VIEW,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
   payload: JSON.stringify({
     cart: { qty: 2 },
   }),
 })
 ```
 
-### 5. Order Events
+---
 
-Track completed orders with line items.
+### 6. Order
 
 ```typescript
-await trackingManager.pushOrderEvent({
+await tracker.push({
+  eventType: TrackingEventType.ORDER,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  sourceEventType: TrackingEventType.VIEW,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: 'user-session-id',
-  sessionVid: 'visitor-id',
   payload: JSON.stringify({
     order: {
       order_id: 'ORD-12345',
-      total: 309.97,
+      total: 259.98,
     },
     items: [
-      { entityCode: 'PROD-001', order: { price: 129.99, qty: 1, row_total: 129.99 } },
-      { entityCode: 'PROD-002', order: { price: 179.99, qty: 1, row_total: 179.99 } },
+      { entityCode: 'PROD-001', order: { price: 129.99, qty: 2, row_total: 259.98 } },
     ],
   }),
 })
 ```
 
-## Common Fields
+---
 
-All tracking events require these common fields:
+## Typical User Journey
 
-- **`metadataCode`**: Entity type (e.g., `'product'`, `'category'`)
-- **`localizedCatalogCode`**: Catalog identifier (e.g., `'my_shop_fr'`)
-- **`sessionUid`**: User session identifier (persistent across visits)
-- **`sessionVid`**: Visitor identifier (unique per browser/device)
-
-## Context Fields
-
-For events that occur within a context (e.g., viewing a product from search results):
-
-- **`sourceEventType`**: The event type that led to this action (e.g., `TrackingEventType.SEARCH`)
-- **`sourceMetadataCode`**: The metadata code of the source (e.g., `'product'`)
-- **`contextType`**: The type of context (e.g., `'search'`, `'category'`)
-- **`contextCode`**: The context identifier (e.g., search query `'shoes'`, category code `'cat_shoes'`)
-
-## Payload Format Reference
-
-### product_list Format
-```typescript
-{
-  item_count: number      // Total number of products
-  current_page: number    // Current page (1-based)
-  page_count: number      // Total number of pages
-  sort_order: string      // Field used for sorting
-  sort_direction: string  // 'asc' or 'desc'
-  filters: any[]          // Array of applied filters
-}
-```
-
-### search_query Format
-```typescript
-{
-  is_spellchecked: boolean  // Whether spell correction was applied
-  query_text: string        // The search query text
-}
-```
-
-### items Format (Display Events)
-```typescript
-[
-  {
-    entityCode: string  // Product identifier
-    display: {
-      position: number  // Display position (1-based)
-    }
-  }
-]
-```
-
-### cart Format
-```typescript
-{
-  qty: number  // Quantity added to cart
-}
-```
-
-### order Format
-```typescript
-{
-  order: {
-    order_id: string  // Order identifier
-    total: number     // Total order amount
-  },
-  items: [
-    {
-      entityCode: string  // Product identifier
-      order: {
-        price: number     // Unit price
-        qty: number       // Quantity ordered
-        row_total: number // Line total (price × qty)
-      }
-    }
-  ]
-}
-```
-
-## Event Flow Example
-
-A typical user journey might generate these events:
-
-1. **Search** → User searches for "shoes"
-2. **Display** → Search results show 5 products
-3. **View** → User clicks on first product
-4. **Add to Cart** → User adds 2 items to cart
-5. **Order** → User completes purchase
+Context propagates automatically across the session. You only set it once — on the first category view or search.
 
 ```typescript
-// 1. Search
-await trackingManager.pushSearchEvent({
-  metadataCode: 'product',
+// 1. User lands on the "Shoes" category
+await tracker.push({
+  eventType: TrackingEventType.VIEW,
+  metadataCode: 'category',
   localizedCatalogCode: 'my_shop_fr',
-  sessionUid: session.uid,
-  sessionVid: session.vid,
-  payload: JSON.stringify({
-    search_query: { is_spellchecked: false, query_text: 'shoes' },
-    product_list: { item_count: 5, current_page: 1, page_count: 1, sort_order: 'relevance', sort_direction: 'desc', filters: [] },
-  }),
+  entityCode: 'cat_shoes',         // → sets context: category / cat_shoes
 })
 
-// 2. Display (search results)
-await trackingManager.pushDisplayEvent({
+// 2. Products are rendered
+await tracker.push({
+  eventType: TrackingEventType.DISPLAY,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  sourceEventType: TrackingEventType.SEARCH,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: session.uid,
-  sessionVid: session.vid,
-  payload: JSON.stringify({
+  payload: JSON.stringify({        // context auto-applied ✅
     items: [
-      { entityCode: 'PROD-001', display: { position: 1 } },
-      { entityCode: 'PROD-002', display: { position: 2 } },
+      { entityCode: 'PROD-001', display: { position: 0 } },
+      { entityCode: 'PROD-002', display: { position: 1 } },
     ],
   }),
 })
 
-// 3. View product
-await trackingManager.pushViewEvent({
+// 3. User clicks a product
+await tracker.push({
+  eventType: TrackingEventType.VIEW,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  entityCode: 'PROD-001',
-  sourceEventType: TrackingEventType.SEARCH,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: session.uid,
-  sessionVid: session.vid,
+  entityCode: 'PROD-001',          // context auto-applied ✅
 })
 
-// 4. Add to cart
-await trackingManager.pushAddToCartEvent({
+// 4. User adds to cart
+await tracker.push({
+  eventType: TrackingEventType.ADD_TO_CART,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  entityCode: 'PROD-001',
-  sourceEventType: TrackingEventType.VIEW,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: session.uid,
-  sessionVid: session.vid,
-  payload: JSON.stringify({ cart: { qty: 2 } }),
+  entityCode: 'PROD-001',          // context auto-applied ✅
+  payload: JSON.stringify({ cart: { qty: 1 } }),
 })
 
-// 5. Order
-await trackingManager.pushOrderEvent({
+// 5. User checks out
+await tracker.push({
+  eventType: TrackingEventType.ORDER,
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
-  sourceEventType: TrackingEventType.VIEW,
-  sourceMetadataCode: 'product',
-  contextType: 'search',
-  contextCode: 'shoes',
-  sessionUid: session.uid,
-  sessionVid: session.vid,
-  payload: JSON.stringify({
-    order: { order_id: 'ORD-12345', total: 259.98 },
-    items: [{ entityCode: 'PROD-001', order: { price: 129.99, qty: 2, row_total: 259.98 } }],
+  payload: JSON.stringify({        // context auto-applied ✅
+    order: { order_id: 'ORD-42', total: 129.99 },
+    items: [{ entityCode: 'PROD-001', order: { price: 129.99, qty: 1, row_total: 129.99 } }],
   }),
 })
 ```
 
-## Validation
+---
 
-The SDK automatically validates all tracking events before sending them to the API. Validation includes:
+## Context Inference Rules
 
-- ✅ Required fields presence
-- ✅ Payload structure and types
-- ✅ Nested object formats
-- ✅ Array content validation
+| Event | Sets context |
+|---|---|
+| `VIEW` with `metadataCode: 'category'` | `contextType: 'category'`, `contextCode: entityCode` |
+| `SEARCH` | `contextType: 'search'`, `contextCode: payload.search_query.query_text` |
+| `VIEW` (product), `ORDER` | Updates `sourceEventType` / `sourceMetadataCode` only |
+| `DISPLAY`, `ADD_TO_CART` | Does not update context |
 
-If validation fails, the SDK will throw a descriptive error:
+Context is stored in `sessionStorage` and persists across page navigations within the same browser tab.
 
+---
+
+## Session Identifiers
+
+| Cookie | Type | Lifetime | Description |
+|---|---|---|---|
+| `gally-session-uid` | Session cookie | Until browser closes | Unique ID for the current browsing session |
+| `gally-session-vid` | Persistent cookie | 1 year | Unique ID for the visitor across sessions |
+
+Both are created on the first tracked event and never need to be passed manually.
+
+---
+
+## Event Fields Reference
+
+| Field | Required | Description |
+|---|---|---|
+| `eventType` | ✅ | `TrackingEventType.VIEW / DISPLAY / SEARCH / ADD_TO_CART / ORDER` |
+| `metadataCode` | ✅ | Entity type: `'product'` or `'category'` |
+| `localizedCatalogCode` | ✅ | Catalog code, e.g. `'my_shop_fr'` |
+| `entityCode` | Context-dependent | Product SKU or category code |
+| `contextType` | Auto-inferred | `'category'` or `'search'` |
+| `contextCode` | Auto-inferred | Category code or search query |
+| `sourceEventType` | Auto-inferred | Event type that set the current context |
+| `sourceMetadataCode` | Auto-inferred | Metadata code of the context-setting event |
+| `sessionUid` | Auto-generated | Omit — populated from cookie automatically |
+| `sessionVid` | Auto-generated | Omit — populated from cookie automatically |
+| `payload` | Event-dependent | JSON-encoded event-specific data (see below) |
+
+---
+
+## Payload Formats
+
+### `product_list` (VIEW category, SEARCH)
 ```typescript
-try {
-  await trackingManager.pushViewEvent({ /* invalid data */ })
-} catch (error) {
-  console.error(error.message)
-  // Example: "entityCode is required for view event"
-  // Example: "payload.items must be of type non-empty-array for display event"
+{
+  item_count: number       // Total results
+  current_page: number     // Current page (1-based)
+  page_count: number       // Total pages
+  sort_order: string       // Sort field
+  sort_direction: 'asc' | 'desc'
+  filters: any[]           // Active filters
 }
 ```
 
-## Performance Optimization
+### `search_query` (SEARCH)
+```typescript
+{
+  is_spellchecked: boolean
+  query_text: string
+}
+```
 
-The TrackingEventManager includes built-in optimizations:
+### `items` (DISPLAY)
+```typescript
+Array<{
+  entityCode: string
+  display: { position: number }  // 0-based position
+}>
+```
 
-- **Batching**: Multiple events sent in single request (default: 10 events)
-- **Debouncing**: Delays requests to allow batching (default: 300ms)
-- **Throttling**: Rate limiting to prevent API overload (default: 1000ms)
+### `cart` (ADD_TO_CART)
+```typescript
+{ qty: number }
+```
 
-Configure these settings when creating the manager:
+### `order` (ORDER)
+```typescript
+{
+  order: { order_id: string; total: number }
+  items: Array<{
+    entityCode: string
+    order: { price: number; qty: number; row_total: number }
+  }>
+}
+```
+
+---
+
+## Performance
+
+| Setting | Default | Description |
+|---|---|---|
+| `batchSize` | `10` | Max events per API request |
+| `debounceMs` | `300` | Delay before flushing the queue |
+| `throttleMs` | `1000` | Minimum time between requests |
 
 ```typescript
-const trackingManager = new TrackingEventManager(config, {
-  batchSize: 20,      // Increase batch size
-  debounceMs: 500,    // Wait longer before flushing
-  throttleMs: 2000,   // Minimum time between requests
+const tracker = TrackingEventManager.init({
+  baseUri: 'https://your-gally-instance.com/api',
+  batchSize: 20,
+  debounceMs: 500,
+  throttleMs: 2000,
 })
 ```
 
-## Best Practices
+Call `tracker.flushPending()` before page unload to ensure no events are lost:
 
-1. **Always include context**: Provide `sourceEventType`, `contextType`, and `contextCode` when available
-2. **Track display events**: Important for measuring product visibility and click-through rates
-3. **Flush on navigation**: Call `trackingManager.flushPending()` before page unload
-4. **Use consistent session IDs**: Maintain the same `sessionUid` and `sessionVid` throughout the session
-5. **Validate payloads**: Ensure all required fields are present before calling push methods
+```typescript
+window.addEventListener('beforeunload', () => tracker.flushPending())
+```
+
+---
 
 ## See Also
 
-- [Sample Tracking Events](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/fixtures/sample-tracking-events.ts) - Complete examples
-- [Integration Tests](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/tests/integration/05-tracking-events.test.ts) - Live test cases
-- [Validator Documentation](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/src/validators/TrackingEventValidator.ts) - Validation rules
+- [Integration Guide](./Tracking-Integration.md) — snippet and bundler setup
+- [Configuration Guide](./Configuration.md) — all configuration options
