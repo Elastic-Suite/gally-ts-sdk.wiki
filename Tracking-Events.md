@@ -329,5 +329,5 @@ window.addEventListener('beforeunload', () => tracker.flushPending())
 
 ## See Also
 
-- [Integration Guide](./Tracking-Integration.md) — snippet and bundler setup
-- [Configuration Guide](./Configuration.md) — all configuration options
+- [Integration Guide](tracking-integration-guide) — snippet and bundler setup
+- [Configuration Guide](configuration) — all configuration options
