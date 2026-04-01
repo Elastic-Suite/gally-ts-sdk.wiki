@@ -38,14 +38,14 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
 
 ```html
 <script>
-  const BASE_URI    = 'https://your-gally-instance.com/api'
-  const STORAGE_KEY = 'gally-event-queue'
-  const SDK_URL     = 'https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js'
+  const GALLY_BASE_URI    = 'https://your-gally-instance.com/api'
+  const GALLY_STORAGE_KEY = 'gally-event-queue'
+  const GALLY_SDK_URL     = 'https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js'
   ;(function(w,d,k,b,u){
     if(w.gallyEvent)return
     w.GallyEvent={push:function(i){try{const r=localStorage.getItem(k),c=r?JSON.parse(r):[];c.push(i);localStorage.setItem(k,JSON.stringify(c))}catch(_){}}}
     const g=d.createElement('script'),s=d.scripts[0];g.async=1;g.src=u;g.onload=function(){w.gallyEvent.init({baseUri:b})};s.parentNode.insertBefore(g,s)
-  })(window,document,STORAGE_KEY,BASE_URI,SDK_URL)
+  })(window,document,GALLY_STORAGE_KEY,GALLY_BASE_URI,GALLY_SDK_URL)
 </script>
 ```
 
