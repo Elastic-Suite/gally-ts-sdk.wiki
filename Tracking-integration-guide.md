@@ -88,10 +88,10 @@ npm run build
 # outputs dist/browser/iife/gally-sdk.global.js
 ```
 
-**Serve it** and update `SDK_URL` to point to your server:
+**Serve it** and update `GALLY_SDK_URL` to point to your server:
 
 ```js
-const SDK_URL = 'https://assets.your-domain.com/gally-sdk.global.js'
+const GALLY_SDK_URL = 'https://assets.your-domain.com/gally-sdk.global.js'
 ```
 
 ---
