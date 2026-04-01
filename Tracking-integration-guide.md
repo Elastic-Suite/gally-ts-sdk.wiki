@@ -53,9 +53,9 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
 
 | Constant | Description |
 |---|---|
-| `BASE_URI` | Base URL of your Gally API instance |
-| `STORAGE_KEY` | localStorage key used to persist the event queue. Must match the value configured in `TrackingEventManager` (default: `gally-event-queue`) |
-| `SDK_URL` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` |
+| `GALLY_BASE_URI` | Base URL of your Gally API instance |
+| `GALLY_STORAGE_KEY` | localStorage key used to persist the event queue. Must match the value configured in `TrackingEventManager` (default: `gally-event-queue`) |
+| `GALLY_SDK_URL` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` |
 
 ---
 
