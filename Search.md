@@ -194,7 +194,8 @@ for (const option of sortOptions) {
 const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
-  sort: { field: 'price__price', direction: 'asc' },
+  sortField: 'price__price',
+  sortDirection: 'asc'
 })
 
 // Sort by relevance (default for searches)
@@ -202,7 +203,8 @@ const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
   searchQuery: 'shoes',
-  sort: { field: 'score', direction: 'desc' },
+  sortField: '_score',
+  sortDirection: 'desc',
 })
 ```
 
@@ -306,7 +308,8 @@ async function searchProducts({
     currentPage: page,
     pageSize,
     filters,
-    sort: { field: '_score', direction: 'desc' },
+    sortField: sortBy,
+    sortDirection: sortOrder,
     selectedFields: ['id', 'sku', 'name', 'price', 'stock', 'brand', 'image'],
   })
   
@@ -351,8 +354,6 @@ import { SearchManager, Configuration } from '@gally/sdk/browser'
 
 const config = new Configuration({
   baseUri: 'https://your-gally-instance.com/api/',
-  user: 'frontend-user@example.com',
-  password: 'frontend-password',
 })
 
 const searchManager = new SearchManager(config)
