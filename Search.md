@@ -173,10 +173,7 @@ new Filter('price__price', ['0-50', '100-200'])
 ### Get Available Sort Options
 
 ```typescript
-const sortOptions = await searchManager.getSortingOptions(
-  localizedCatalogFr,
-  new Metadata('product')
-)
+const sortOptions = await searchManager.getProductSortingOptions()
 
 for (const option of sortOptions) {
   console.log(`- ${option.code}: ${option.label}`)
