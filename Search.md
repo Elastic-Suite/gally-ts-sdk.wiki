@@ -190,12 +190,11 @@ for (const option of sortOptions) {
 ### Apply Sorting
 
 ```typescript
-import { SortingOption } from '@gally/sdk'
 
 const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
-  sort: new SortingOption('price__price', 'Price', 'asc'),
+  sort: { field: 'price__price', direction: 'asc' },
 })
 
 // Sort by relevance (default for searches)
@@ -203,7 +202,7 @@ const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
   searchQuery: 'shoes',
-  sort: new SortingOption('_score', 'Relevance', 'desc'),
+  sort: { field: 'score', direction: 'desc' },
 })
 ```
 
@@ -269,7 +268,6 @@ import {
   SearchManager,
   Request,
   Filter,
-  SortingOption,
   Metadata,
 } from '@gally/sdk'
 
@@ -308,7 +306,7 @@ async function searchProducts({
     currentPage: page,
     pageSize,
     filters,
-    sort: new SortingOption(sortBy, sortBy, sortOrder),
+    sort: { field: '_score', direction: 'desc' },
     selectedFields: ['id', 'sku', 'name', 'price', 'stock', 'brand', 'image'],
   })
   
