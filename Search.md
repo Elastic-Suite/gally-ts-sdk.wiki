@@ -138,11 +138,13 @@ import { Filter } from '@gally/sdk'
 const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
-  {
-    brand__value: {
-      eq: 'nike'
+  filters: [
+    {
+      brand__value: {
+        eq: 'nike'
+      }
     }
-  }
+  ]
 })
 ```
 
@@ -310,7 +312,7 @@ async function searchProducts({
   if (priceRange) {
     const [minPrice, maxPrice] = priceRange.split('-') 
     filters.push({
-      price__price: { lte: minPrice, gte: maxPrice } 
+      price__price: { gte: minPrice, lte: maxPrice } 
     })
   }
   
