@@ -173,6 +173,8 @@ const request = new Request({
 })
 ```
 
+More information about filters are available on the [Gally wiki](https://github.com/Elastic-Suite/gally/wiki/)
+
 ## Sorting
 
 ### Get Available Sort Options
@@ -294,15 +296,22 @@ async function searchProducts({
   const filters = []
   
   if (brand.length > 0) {
-    filters.push(new Filter('brand', brand))
+    filters.push({
+      brand: { in: brand } 
+    })
   }
   
   if (inStock !== null) {
-    filters.push(new Filter('stock__status', [inStock]))
+    filters.push({
+      stock__status: { eq: inStock } 
+    })
   }
   
   if (priceRange) {
-    filters.push(new Filter('price__price', [priceRange]))
+    const [minPrice, maxPrice] = priceRange.split('-') 
+    filters.push({
+      price__price: { lte: minPrice, gte: maxPrice } 
+    })
   }
   
   // Create request
@@ -424,3 +433,4 @@ try {
 
 - [Sample Data Fixtures](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/fixtures/sample-data.ts) - Complete examples
 - [Integration Tests](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/integration/03-search.test.ts) - Live test cases
+- [Gally wiki](https://github.com/Elastic-Suite/gally/wiki/) - Full Gally documentation
