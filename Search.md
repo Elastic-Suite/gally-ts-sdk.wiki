@@ -138,9 +138,11 @@ import { Filter } from '@gally/sdk'
 const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
-  filters: [
-    new Filter('brand', ['nike', 'adidas']),
-  ],
+  {
+    brand__value: {
+      eq: 'nike'
+    }
+  }
 })
 ```
 
@@ -151,21 +153,24 @@ const request = new Request({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
   filters: [
-    new Filter('brand', ['nike']),
-    new Filter('stock__status', [true]),
-    new Filter('price__price', ['0-100']), // Range filter
+    {
+      brand__value: {
+        eq: 'nike'
+      },
+    },
+    {
+      color__value: {
+        in: ['blue', 'white']
+      }
+    },
+    {
+      price__price: {
+        gte: 100,
+        lte: 200
+      }
+    }
   ],
 })
-```
-
-### Range Filters
-
-```typescript
-// Price range
-new Filter('price__price', ['50-150'])
-
-// Multiple ranges
-new Filter('price__price', ['0-50', '100-200'])
 ```
 
 ## Sorting
