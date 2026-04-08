@@ -38,25 +38,28 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
 
 ```html
 <script>
-  const GALLY_BASE_URI    = 'https://your-gally-instance.com/api'
-  const GALLY_STORAGE_KEY = 'gally-event-queue'
-  const GALLY_SDK_URL     = 'https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js'
-  ;(function(w,d,k,b,u){
+  const gallyOptions = {
+    sdkUrl: 'https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js',
+    baseUri: 'https://your-gally-instance.com/api',
+    uidCookieMaxAge: 60 * 60,
+    vidCookieMaxAge: 365 * 24 * 60 * 60
+  }
+  ;(function(w,d,o){
     if(w.gallyEvent)return
-    w.gallyEvent={push:function(i){try{const r=localStorage.getItem(k),c=r?JSON.parse(r):[];c.push(i);localStorage.setItem(k,JSON.stringify(c))}catch(_){}}}
-    const g=d.createElement('script'),s=d.scripts[0];g.async=1;g.src=u;g.onload=function(){w.gallyEvent.init({baseUri:b})};s.parentNode.insertBefore(g,s)
-  })(window,document,GALLY_STORAGE_KEY,GALLY_BASE_URI,GALLY_SDK_URL)
+    w.gallyEvent={push:function(i){try{const r=localStorage.getItem('gally-event-queue'),c=r?JSON.parse(r):[];c.push(i);localStorage.setItem('gally-event-queue',JSON.stringify(c))}catch(_){}}}
+    const g=d.createElement('script'),s=d.scripts[0];g.async=1;g.src=o.sdkUrl;g.onload=function(){w.gallyEvent.init(o)};s.parentNode.insertBefore(g,s)
+  })(window,document,gallyOptions)
 </script>
 ```
 
 ### Configuration
 
-| Constant | Description |
+| Constant | Description | Required | Default |
 |---|---|
-| `GALLY_BASE_URI` | Base URL of your Gally API instance |
-| `GALLY_STORAGE_KEY` | localStorage key used to persist the event queue. Must match the value configured in `TrackingEventManager` (default: `gally-event-queue`) |
-| `GALLY_SDK_URL` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` |
-
+| `baseUri` | Base URL of your Gally API instance | yes | |
+| `sdkUrl` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` | yes | |
+| `uidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 60 * 60 (1 hour) |
+| `vidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 365 * 24 * 60 * 60 (1 year) |
 ---
 
 ## Pushing Events
@@ -91,6 +94,10 @@ npm run build
 **Serve it** and update `GALLY_SDK_URL` to point to your server:
 
 ```js
+const gallyOptions = {
+  sdkUrl: 'https://assets.your-domain.com/gally-sdk.global.js',
+  ...other options
+}
 const GALLY_SDK_URL = 'https://assets.your-domain.com/gally-sdk.global.js'
 ```
 
