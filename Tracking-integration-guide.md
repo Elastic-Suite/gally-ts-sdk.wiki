@@ -58,8 +58,8 @@ Paste this in the `<head>` of every page, **before any other script**. Only sdkU
 |---|---|---|---|
 | `baseUri` | Base URL of your Gally API instance | yes | |
 | `sdkUrl` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` | yes | |
-| `uidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 60 * 60 (1 hour) |
-| `vidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 365 * 24 * 60 * 60 (1 year) |
+| `uidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 60 * 60 (1 hour) |
+| `vidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 365 * 24 * 60 * 60 (1 year) |
 ---
 
 ## Pushing Events
