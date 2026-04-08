@@ -57,7 +57,7 @@ Paste this in the `<head>` of every page, **before any other script**. Only sdkU
 | Constant | Description | Required | Default |
 |---|---|---|---|
 | `baseUri` | Base URL of your Gally API instance | yes | |
-| `sdkUrl` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` | yes | |
+| `sdkUrl` | URL of the IIFE bundle: [**Use the CDN URL**](https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js) or the **Self-hosted** `dist/browser/iife/gally-sdk.global.js` | yes | |
 | `uidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 60 * 60 (1 hour) |
 | `vidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 365 * 24 * 60 * 60 (1 year) |
 ---
@@ -98,7 +98,6 @@ const gallyOptions = {
   sdkUrl: 'https://assets.your-domain.com/gally-sdk.global.js',
   ...other options
 }
-const GALLY_SDK_URL = 'https://assets.your-domain.com/gally-sdk.global.js'
 ```
 
 ---
