@@ -56,7 +56,7 @@ Paste this in the `<head>` of every page, **before any other script**. Only `sdk
 
 | Constant | Description | Required | Default |
 |---|---|---|---|
-| `sdkUrl` | URL of the IIFE bundle, use either:<br />-**CDN URL:** https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js<br />-**Self-hosted:** [Self-hosting the sdk bundle](#self-hosting-the-sdk-bundle) | yes | |
+| `sdkUrl` | URL of the IIFE bundle, use either:<br />- **CDN URL:** https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js<br />- **Self-hosted:** [Self-hosting the sdk bundle](#self-hosting-the-sdk-bundle) | yes | |
 | `baseUri` | Base URL of your Gally API instance | yes | |
 | `uidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 60 * 60 (1 hour) |
 | `vidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 365 * 24 * 60 * 60 (1 year) |
