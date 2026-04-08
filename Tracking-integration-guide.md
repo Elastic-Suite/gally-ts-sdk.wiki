@@ -112,6 +112,7 @@ import { TrackingEventManager } from '@gally/sdk/browser'
 const tracker = TrackingEventManager.init({
   baseUri: 'https://your-gally-instance.com/api',
 })
+```
 
 > Ensure `TrackingEventManager.init()` is called at the start of your application before any usage of `push` or they will fail.
 
