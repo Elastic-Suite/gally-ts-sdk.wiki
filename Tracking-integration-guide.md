@@ -91,7 +91,7 @@ npm run build
 # outputs dist/browser/iife/gally-sdk.global.js
 ```
 
-**Serve it** and update `GALLY_SDK_URL` to point to your server:
+**Serve it** and update `sdkUrl` property to point to your server:
 
 ```js
 const gallyOptions = {
