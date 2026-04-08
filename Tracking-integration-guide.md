@@ -55,7 +55,7 @@ Paste this in the `<head>` of every page, **before any other script**. Only the 
 ### Configuration
 
 | Constant | Description | Required | Default |
-|---|---|
+|---|---|---|---|
 | `baseUri` | Base URL of your Gally API instance | yes | |
 | `sdkUrl` | URL of the IIFE bundle. Use the CDN URL above or self-host `dist/browser/iife/gally-sdk.global.js` | yes | |
 | `uidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 60 * 60 (1 hour) |
