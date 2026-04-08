@@ -34,7 +34,7 @@ No events are lost, even if they are triggered during the very first paint befor
 
 ## Snippet
 
-Paste this in the `<head>` of every page, **before any other script**. Only `sdkUrl` and `baseUrl` need to be changed.
+Paste this in the `<head>` of every page, **before any other script**. Only `sdkUrl` and `baseUri` need to be changed.
 
 ```html
 <script>
@@ -56,8 +56,8 @@ Paste this in the `<head>` of every page, **before any other script**. Only `sdk
 
 | Constant | Description | Required | Default |
 |---|---|---|---|
-| `baseUri` | Base URL of your Gally API instance | yes | |
 | `sdkUrl` | URL of the IIFE bundle: [**Use the CDN URL**](https://cdn.jsdelivr.net/npm/@gally/sdk/dist/browser/iife/gally-sdk.global.js) or the **Self-hosted** `dist/browser/iife/gally-sdk.global.js` | yes | |
+| `baseUri` | Base URL of your Gally API instance | yes | |
 | `uidCookieMaxAge` | Duration of the session cookie (to identify a navigation session) in seconds | no | 60 * 60 (1 hour) |
 | `vidCookieMaxAge` | Duration of the visitor cookie (to identify a visitor on the long term) | no | 365 * 24 * 60 * 60 (1 year) |
 ---
