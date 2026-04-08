@@ -113,6 +113,10 @@ const tracker = TrackingEventManager.init({
   baseUri: 'https://your-gally-instance.com/api',
 })
 
+> Ensure `TrackingEventManager.init()` is called at the start of your application before any usage of `push` or they will fail.
+
+You can then push events as you would using IIFE
+```
 await tracker.push({
   eventType: TrackingEventType.VIEW,
   metadataCode: 'product',
