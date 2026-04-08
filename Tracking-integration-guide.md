@@ -34,7 +34,7 @@ No events are lost, even if they are triggered during the very first paint befor
 
 ## Snippet
 
-Paste this in the `<head>` of every page, **before any other script**. Only the three constants at the top need to be changed.
+Paste this in the `<head>` of every page, **before any other script**. Only sdkUrl and baseUrl need to be changed.
 
 ```html
 <script>
