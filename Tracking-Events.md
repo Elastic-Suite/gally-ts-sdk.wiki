@@ -131,7 +131,7 @@ await tracker.push({
   }),
 })
 ```
-> ⚠️ Prefer using the **child product SKU**, if available 
+> ⚠️ For **entityCode**, prefer using the **child product SKU**, if available 
 
 
 ---
@@ -154,7 +154,7 @@ await tracker.push({
   }),
 })
 ```
-> ⚠️ Prefer using **children products SKUs**, if available 
+> ⚠️ For **entityCode**, prefer using **children products SKUs**, if available 
 
 ---
 
