@@ -131,7 +131,7 @@ await tracker.push({
   }),
 })
 ```
-> Prefer using the **child product SKU**, if available 
+> ⚠️ Prefer using the **child product SKU**, if available 
 
 
 ---
