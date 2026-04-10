@@ -43,9 +43,9 @@ Complete documentation for the Gally TypeScript SDK.
 
 All documentation includes complete, working code examples. Additional examples can be found in:
 
-- **[Sample Data](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/fixtures/sample-data.ts)** - Catalog and product fixtures
-- **[Sample Tracking Events](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/fixtures/sample-tracking-events.ts)** - Event tracking fixtures
-- **[Integration Tests](https://github.com/Elastic-Suite/gally-ts-sdk/blob/main/tests/integration/)** - Live test cases against real Gally instance
+- **[Sample Data](https://github.com/Elastic-Suite/gally-ts-sdk/blob/master/tests/fixtures/sample-data.ts)** - Catalog and product fixtures
+- **[Sample Tracking Events](https://github.com/Elastic-Suite/gally-ts-sdk/blob/master/tests/fixtures/sample-tracking-events.ts)** - Event tracking fixtures
+- **[Integration Tests](https://github.com/Elastic-Suite/gally-ts-sdk/blob/master/tests/integration/)** - Live test cases against real Gally instance
 
 ## API Reference
 
