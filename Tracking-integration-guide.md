@@ -117,7 +117,7 @@ const tracker = TrackingEventManager.init({
 > Ensure `TrackingEventManager.init()` is called at the start of your application before any usage of `push` or they will fail.
 
 You can then push events as you would normally
-```
+```ts
 await tracker.push({
   eventType: TrackingEventType.VIEW,
   metadataCode: 'product',
