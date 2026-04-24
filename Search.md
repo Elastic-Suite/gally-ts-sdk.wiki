@@ -10,16 +10,13 @@ The `SearchManager` service provides powerful search capabilities including full
 import { SearchManager, Request, Metadata } from '@gally/sdk'
 
 const searchManager = new SearchManager(config)
-
-const request = new Request({
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   searchQuery: 'shoes',
   currentPage: 1,
   pageSize: 10,
 })
-
-const response = await searchManager.search(request)
 ```
 
 ## Basic Search
@@ -27,15 +24,13 @@ const response = await searchManager.search(request)
 ### Text Search
 
 ```typescript
-const request = new Request({
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   searchQuery: 'nike shoes',
   currentPage: 1,
   pageSize: 20,
 })
-
-const response = await searchManager.search(request)
 
 console.log(`Found ${response.getTotalCount()} products`)
 
@@ -47,15 +42,13 @@ for (const product of response.getCollection()) {
 ### Browse All Products
 
 ```typescript
-const request = new Request({
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   searchQuery: '', // Empty query = browse all
   currentPage: 1,
   pageSize: 50,
 })
-
-const response = await searchManager.search(request)
 ```
 
 ## Field Selection
@@ -63,14 +56,13 @@ const response = await searchManager.search(request)
 Choose which fields to return:
 
 ```typescript
-const request = new Request({
+
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   selectedFields: ['id', 'sku', 'name', 'price', 'stock'],
   searchQuery: 'shoes',
 })
-
-const response = await searchManager.search(request)
 
 for (const product of response.getCollection()) {
   console.log({
@@ -90,7 +82,7 @@ for (const product of response.getCollection()) {
 ```typescript
 const request = new Request({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   currentPage: 2,
   pageSize: 20,
 })
@@ -110,14 +102,12 @@ async function getAllProducts(searchManager, localizedCatalog) {
   let hasMore = true
   
   while (hasMore) {
-    const request = new Request({
+    const response = await searchManager.search({
       localizedCatalog,
-      metadata: new Metadata('product'),
+      metadata: 'product',
       currentPage,
       pageSize: 100,
     })
-    
-    const response = await searchManager.search(request)
     allProducts.push(...response.getCollection())
     
     hasMore = currentPage < response.pageCount
@@ -135,9 +125,9 @@ async function getAllProducts(searchManager, localizedCatalog) {
 ```typescript
 import { Filter } from '@gally/sdk'
 
-const request = new Request({
+await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   filters: [
     {
       brand__value: {
@@ -151,9 +141,9 @@ const request = new Request({
 ### Multiple Filters
 
 ```typescript
-const request = new Request({
+await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   filters: [
     {
       brand__value: {
@@ -199,18 +189,17 @@ for (const option of sortOptions) {
 ### Apply Sorting
 
 ```typescript
-
-const request = new Request({
+await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   sortField: 'price__price',
   sortDirection: 'asc'
 })
 
 // Sort by relevance (default for searches)
-const request = new Request({
+await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   searchQuery: 'shoes',
   sortField: '_score',
   sortDirection: 'desc',
@@ -257,15 +246,13 @@ for (const agg of aggregations) {
 ### Autocomplete Search
 
 ```typescript
-const request = new Request({
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  metadata: 'product',
   searchQuery: 'sho',
   isAutocomplete: true,
   pageSize: 5,
 })
-
-const response = await searchManager.search(request)
 
 for (const suggestion of response.getCollection()) {
   console.log(`- ${suggestion.name}`)
@@ -315,9 +302,9 @@ async function searchProducts({
       price__price: { gte: minPrice, lte: maxPrice } 
     })
   }
-  
-  // Create request
-  const request = new Request({
+    
+  // Execute search
+  const response = await searchManager.search({
     localizedCatalog: localizedCatalogFr,
     metadata: new Metadata('product'),
     searchQuery: query,
@@ -328,9 +315,6 @@ async function searchProducts({
     sortDirection: sortOrder,
     selectedFields: ['id', 'sku', 'name', 'price', 'stock', 'brand', 'image'],
   })
-  
-  // Execute search
-  const response = await searchManager.search(request)
   
   return {
     products: response.getCollection(),
@@ -368,11 +352,9 @@ For client-side search (recommended for frontend apps):
 ```typescript
 import { SearchManager, Configuration } from '@gally/sdk/browser'
 
-const config = new Configuration({
+const searchManager = new SearchManager({
   baseUri: 'https://your-gally-instance.com/api/',
 })
-
-const searchManager = new SearchManager(config)
 
 // Use exactly as shown above
 const response = await searchManager.search(request)
@@ -385,7 +367,7 @@ const response = await searchManager.search(request)
 Search within a specific category:
 
 ```typescript
-const request = new Request({
+await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: new Metadata('product'),
   categoryCode: 'cat_shoes',
