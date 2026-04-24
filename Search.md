@@ -7,7 +7,7 @@ The `SearchManager` service provides powerful search capabilities including full
 ## Quick Start
 
 ```typescript
-import { SearchManager, Request, Metadata } from '@gally/sdk'
+import { SearchManager } from '@gally/sdk'
 
 const searchManager = new SearchManager(config)
 const response = await searchManager.search({
@@ -123,8 +123,6 @@ async function getAllProducts(searchManager, localizedCatalog) {
 ### Single Filter
 
 ```typescript
-import { Filter } from '@gally/sdk'
-
 await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: 'product',
@@ -164,8 +162,6 @@ await searchManager.search({
   ],
 })
 ```
-
-More information about filters are available on the [Gally wiki](https://github.com/Elastic-Suite/gally/wiki/)
 
 ## Sorting
 
@@ -262,12 +258,7 @@ for (const suggestion of response.getCollection()) {
 ## Complete Search Example
 
 ```typescript
-import {
-  SearchManager,
-  Request,
-  Filter,
-  Metadata,
-} from '@gally/sdk'
+import { SearchManager } from '@gally/sdk'
 
 async function searchProducts({
   query = '',
@@ -350,7 +341,7 @@ for (const product of results.products) {
 For client-side search (recommended for frontend apps):
 
 ```typescript
-import { SearchManager, Configuration } from '@gally/sdk/browser'
+import { SearchManager } from '@gally/sdk/browser'
 
 const searchManager = new SearchManager({
   baseUri: 'https://your-gally-instance.com/api/',
