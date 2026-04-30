@@ -9,7 +9,8 @@ The `SearchManager` service provides powerful search capabilities including full
 ```typescript
 import { SearchManager } from '@gally/sdk'
 
-const searchManager = new SearchManager(config)
+const baseUri = 'http://gally.localhost/api'
+const searchManager = new SearchManager({ baseUri })
 const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: 'product',
