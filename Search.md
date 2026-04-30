@@ -7,8 +7,6 @@ The `SearchManager` service provides powerful search capabilities including full
 ## Quick Start
 
 ```typescript
-import { SearchManager } from '@gally/sdk'
-
 const baseUri = 'http://gally.localhost/api'
 const searchManager = new SearchManager({ baseUri })
 const response = await searchManager.search({
