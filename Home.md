@@ -75,14 +75,9 @@ All documentation includes complete, working code examples. Additional examples 
 
 ### Browser Bundle
 ```typescript
-import { SearchManager, Configuration } from '@gally/sdk/browser'
-
-// No credentials needed - search and tracking are public APIs
-const config = new Configuration({
-  baseUri: 'https://your-gally-instance.com/api/',
-})
+import { SearchManager, TrackingEventManager } from '@gally/sdk/browser'
 ```
-**Includes:** SearchManager, TrackingEventManager, Request, Response, and related entities  
+**Use for:** Frontend search (autocomplete, real-time filtering etc...) and user behavior stats 
 **Size:** Smaller bundle optimized for frontend  
 **Note:** No authentication required - search and tracking APIs are public
 
@@ -92,6 +87,7 @@ import { StructureSynchronizer, IndexOperation } from '@gally/sdk'
 ```
 **Includes:** All features including catalog sync and indexing  
 **Use for:** Backend services, CI/CD pipelines, data synchronization
+**Note:** It is not recommended to use the TrackingEventManager on server as it was not designed for it
 
 ## Need Help?
 
