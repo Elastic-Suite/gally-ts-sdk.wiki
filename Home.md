@@ -77,17 +77,17 @@ All documentation includes complete, working code examples. Additional examples 
 ```typescript
 import { SearchManager, TrackingEventManager } from '@gally/sdk/browser'
 ```
-**Use for:** Frontend search (autocomplete, real-time filtering etc...) and user behavior stats 
+**Use for:** Frontend search (autocomplete, real-time filtering etc...) and user behavior stats  
 **Size:** Smaller bundle optimized for frontend  
-**Note:** No authentication required - search and tracking APIs are public
+**Note:** No authentication required - search and tracking APIs are public  
 
 ### Node.js Full SDK
 ```typescript
 import { StructureSynchronizer, IndexOperation } from '@gally/sdk'
 ```
 **Includes:** All features including catalog sync and indexing  
-**Use for:** Backend services, CI/CD pipelines, data synchronization
-**Note:** It is not recommended to use the TrackingEventManager on server as it was not designed for it
+**Use for:** Backend services, CI/CD pipelines, data synchronization  
+**Note:** It is not recommended to use the TrackingEventManager on server-side as it was not designed for it  
 
 ## Need Help?
 
