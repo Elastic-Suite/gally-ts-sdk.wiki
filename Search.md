@@ -81,14 +81,12 @@ for (const product of response.getCollection()) {
 ### Basic Pagination
 
 ```typescript
-const request = new Request({
+const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: 'product',
   currentPage: 2,
   pageSize: 20,
 })
-
-const response = await searchManager.search(request)
 
 console.log(`Page ${response.currentPage} of ${response.pageCount}`)
 console.log(`Showing ${response.collection.length} of ${response.getTotalCount()} total`)
