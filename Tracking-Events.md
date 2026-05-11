@@ -262,7 +262,7 @@ Both are created on the first tracked event and never need to be passed manually
 
 ---
 
-## Payload Formats
+## Payload Formats by events
 
 ### VIEW (category) and SEARCH
 ```typescript
