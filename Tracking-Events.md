@@ -297,7 +297,10 @@ Array<{
 
 ### `cart` (ADD_TO_CART)
 ```typescript
-{ qty: number }
+{ 
+  child_sku: string,
+  cart: { qty: number } 
+}
 ```
 
 ### `order` (ORDER)
@@ -305,8 +308,8 @@ Array<{
 {
   order: { order_id: string; total: number }
   items: Array<{
-    entityCode: string,
     child_sku: string,
+    entityCode: string,
     order: { price: number, qty: number, row_total: number }
   }>
 }
