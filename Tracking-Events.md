@@ -132,9 +132,7 @@ await tracker.push({
   }),
 })
 ```
-> ⚠️ For **entityCode**, prefer using the **child product SKU**, if available 
-
-
+> ⚠️ For **entityCode** use the **parent product SKU**, for **child_sku** prefer using the **child product SKU** if available 
 ---
 
 ### 6. Order
@@ -159,8 +157,7 @@ await tracker.push({
   }),
 })
 ```
-> ⚠️ For **entityCode**, prefer using **children products SKUs**, if available 
-
+> ⚠️ For **entityCode** use the **parent product SKU**, for **child_sku** prefer using the **child product SKU** if available 
 ---
 
 ## Typical User Journey
@@ -267,52 +264,52 @@ Both are created on the first tracked event and never need to be passed manually
 
 ## Payload Formats
 
-### `product_list` (VIEW category, SEARCH)
+### VIEW (category) and SEARCH
 ```typescript
-{
-  item_count: number       // Total results
-  current_page: number     // Current page (1-based)
-  page_count: number       // Total pages
-  sort_order: string       // Sort field
-  sort_direction: 'asc' | 'desc'
-  filters: any[]           // Active filters
+product_list: {
+  item_count: number,
+  current_page: number,
+  page_count: number,
+  sort_order: string,
+  sort_direction: 'asc' | 'desc',
+  filters: Array<{ name: string, value: string }>
 }
-```
 
-### `search_query` (SEARCH)
-```typescript
-{
-  is_spellchecked: boolean
+// Only for SEARCH events
+search_query: {
+  is_spellchecked: boolean,
   query_text: string
 }
+
 ```
 
-### `items` (DISPLAY)
+### DISPLAY
 ```typescript
-Array<{
-  entityCode: string
-  display: { position: number }  // 0-based position
+items: Array<{
+  entityCode: string,
+  display: { position: number }
 }>
 ```
 
-### `cart` (ADD_TO_CART)
+### ADD_TO_CART
 ```typescript
-{ 
-  child_sku: string,
-  cart: { qty: number } 
+cart: {
+  qty: number
 }
+child_sku: string // The variant SKU
 ```
 
-### `order` (ORDER)
+### ORDER
 ```typescript
-{
-  order: { order_id: string; total: number }
-  items: Array<{
-    child_sku: string,
-    entityCode: string,
-    order: { price: number, qty: number, row_total: number }
-  }>
+order: {
+  order_id: string,
+  total: number
 }
+items: Array<{
+  entityCode: string,
+  child_sku: string,
+  order: { price: number, qty: number, row_total: number }
+}>
 ```
 
 ---
