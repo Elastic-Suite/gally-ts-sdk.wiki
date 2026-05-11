@@ -128,6 +128,7 @@ await tracker.push({
   entityCode: 'PROD-001',
   payload: JSON.stringify({
     cart: { qty: 2 },
+    child_sku: 'PROD-001-RED-XL'
   }),
 })
 ```
@@ -149,7 +150,11 @@ await tracker.push({
       total: 259.98,
     },
     items: [
-      { entityCode: 'PROD-001', order: { price: 129.99, qty: 2, row_total: 259.98 } },
+      {
+        child_sku: 'PROD-001-RED-XL',
+        entityCode: 'PROD-001',
+        order: { price: 129.99, qty: 2, row_total: 259.98 }
+      },
     ],
   }),
 })
@@ -198,7 +203,10 @@ await tracker.push({
   metadataCode: 'product',
   localizedCatalogCode: 'my_shop_fr',
   entityCode: 'PROD-001',          // context auto-applied ✅
-  payload: JSON.stringify({ cart: { qty: 1 } }),
+  payload: JSON.stringify({ 
+    child_sku: 'PROD-001-RED-XL',
+    cart: { qty: 1 } 
+  }),
 })
 
 // 5. User checks out
@@ -208,7 +216,7 @@ await tracker.push({
   localizedCatalogCode: 'my_shop_fr',
   payload: JSON.stringify({        // context auto-applied ✅
     order: { order_id: 'ORD-42', total: 129.99 },
-    items: [{ entityCode: 'PROD-001', order: { price: 129.99, qty: 1, row_total: 129.99 } }],
+    items: [{ entityCode: 'PROD-001', child_sku: 'PROD-001-RED-XL', order: { price: 129.99, qty: 1, row_total: 129.99 } }],
   }),
 })
 ```
@@ -297,8 +305,9 @@ Array<{
 {
   order: { order_id: string; total: number }
   items: Array<{
-    entityCode: string
-    order: { price: number; qty: number; row_total: number }
+    entityCode: string,
+    child_sku: string,
+    order: { price: number, qty: number, row_total: number }
   }>
 }
 ```
