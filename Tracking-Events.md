@@ -296,7 +296,7 @@ items: Array<{
 cart: {
   qty: number
 }
-child_sku: string // The variant SKU
+child_sku: string
 ```
 
 ### ORDER
