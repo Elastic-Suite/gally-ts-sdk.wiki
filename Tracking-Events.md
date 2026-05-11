@@ -213,7 +213,13 @@ await tracker.push({
   localizedCatalogCode: 'my_shop_fr',
   payload: JSON.stringify({        // context auto-applied ✅
     order: { order_id: 'ORD-42', total: 129.99 },
-    items: [{ entityCode: 'PROD-001', child_sku: 'PROD-001-RED-XL', order: { price: 129.99, qty: 1, row_total: 129.99 } }],
+    items: [
+      { 
+        entityCode: 'PROD-001', 
+        child_sku: 'PROD-001-RED-XL', 
+        order: { price: 129.99, qty: 1, row_total: 129.99 } 
+      }
+    ],
   }),
 })
 ```
