@@ -23,6 +23,16 @@ const response = await searchManager.search({
 ### Text Search
 
 ```typescript
+
+const sampleCatalog = new Catalog('sdk_test_shop', 'SDK Test Shop') // Catalog code + name
+const localizedCatalogFr = new LocalizedCatalog(
+  sampleCatalog,
+  'sdk_test_shop_fr', // localized catalog code
+  'SDK Test Shop FR', // localized catalog name
+  'fr_FR', // localized catalog locale
+  'EUR', // localized catalog currency
+)
+
 const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: 'product',
