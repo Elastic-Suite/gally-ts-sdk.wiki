@@ -7,6 +7,15 @@ The `SearchManager` service provides powerful search capabilities including full
 ## Quick Start
 
 ```typescript
+const sampleCatalog = new Catalog('sdk_test_shop', 'SDK Test Shop') // Catalog code + name
+const localizedCatalogFr = new LocalizedCatalog(
+  sampleCatalog,
+  'sdk_test_shop_fr', // localized catalog code
+  'SDK Test Shop FR', // localized catalog name
+  'fr_FR', // localized catalog locale
+  'EUR', // localized catalog currency
+)
+
 const baseUri = 'http://gally.localhost/api'
 const searchManager = new SearchManager({ baseUri })
 const response = await searchManager.search({
@@ -23,16 +32,6 @@ const response = await searchManager.search({
 ### Text Search
 
 ```typescript
-
-const sampleCatalog = new Catalog('sdk_test_shop', 'SDK Test Shop') // Catalog code + name
-const localizedCatalogFr = new LocalizedCatalog(
-  sampleCatalog,
-  'sdk_test_shop_fr', // localized catalog code
-  'SDK Test Shop FR', // localized catalog name
-  'fr_FR', // localized catalog locale
-  'EUR', // localized catalog currency
-)
-
 const response = await searchManager.search({
   localizedCatalog: localizedCatalogFr,
   metadata: 'product',
