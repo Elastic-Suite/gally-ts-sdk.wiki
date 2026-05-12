@@ -7,19 +7,10 @@ The `SearchManager` service provides powerful search capabilities including full
 ## Quick Start
 
 ```typescript
-const sampleCatalog = new Catalog('sdk_test_shop', 'SDK Test Shop') // Catalog code + name
-const localizedCatalogFr = new LocalizedCatalog(
-  sampleCatalog,
-  'sdk_test_shop_fr', // localized catalog code
-  'SDK Test Shop FR', // localized catalog name
-  'fr_FR', // localized catalog locale
-  'EUR', // localized catalog currency
-)
-
 const baseUri = 'http://gally.localhost/api'
 const searchManager = new SearchManager({ baseUri })
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   searchQuery: 'shoes',
   currentPage: 1,
@@ -33,7 +24,7 @@ const response = await searchManager.search({
 
 ```typescript
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   searchQuery: 'nike shoes',
   currentPage: 1,
@@ -51,7 +42,7 @@ for (const product of response.getCollection()) {
 
 ```typescript
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   searchQuery: '', // Empty query = browse all
   currentPage: 1,
@@ -66,7 +57,7 @@ Choose which fields to return:
 ```typescript
 
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   selectedFields: ['id', 'sku', 'name', 'price', 'stock'],
   searchQuery: 'shoes',
@@ -89,7 +80,7 @@ for (const product of response.getCollection()) {
 
 ```typescript
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   currentPage: 2,
   pageSize: 20,
@@ -130,7 +121,7 @@ async function getAllProducts(searchManager, localizedCatalog) {
 
 ```typescript
 await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   filters: [
     {
@@ -146,7 +137,7 @@ await searchManager.search({
 
 ```typescript
 await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   filters: [
     {
@@ -192,7 +183,7 @@ for (const option of sortOptions) {
 
 ```typescript
 await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   sortField: 'price__price',
   sortDirection: 'asc'
@@ -200,7 +191,7 @@ await searchManager.search({
 
 // Sort by relevance (default for searches)
 await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   searchQuery: 'shoes',
   sortField: '_score',
@@ -249,7 +240,7 @@ for (const agg of aggregations) {
 
 ```typescript
 const response = await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
+  localizedCatalog: 'sdk_test_shop_fr',
   metadata: 'product',
   searchQuery: 'sho',
   isAutocomplete: true,
@@ -302,8 +293,8 @@ async function searchProducts({
     
   // Execute search
   const response = await searchManager.search({
-    localizedCatalog: localizedCatalogFr,
-    metadata: new Metadata('product'),
+    localizedCatalog: 'sdk_test_shop_fr',
+    metadata: 'product',
     searchQuery: query,
     currentPage: page,
     pageSize,
@@ -365,8 +356,8 @@ Search within a specific category:
 
 ```typescript
 await searchManager.search({
-  localizedCatalog: localizedCatalogFr,
-  metadata: new Metadata('product'),
+  localizedCatalog: 'sdk_test_shop_fr',
+  metadata: 'product',
   categoryCode: 'cat_shoes',
   searchQuery: 'nike',
 })
