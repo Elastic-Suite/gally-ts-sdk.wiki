@@ -4,7 +4,6 @@ Complete documentation for the Gally TypeScript SDK.
 
 ## Getting Started
 
-- **[Main README](https://github.com/Elastic-Suite/gally-ts-sdk/blob/master/README.md)** - Quick start and overview
 - **[Configuration](Configuration)** - Setup and configuration guide
 
 ## Core Features
