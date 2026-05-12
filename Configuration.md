@@ -30,22 +30,16 @@ const config = new Configuration({
 
 ## Browser Configuration
 
-For client-side applications, use the browser export and configure without credentials:
+For client-side applications, for easier usage, you can pass the config object or juste the baseUri directly.
 
 ```typescript
 import { SearchManager, TrackingEventManager, Configuration } from '@gally/sdk/browser'
 
-// No credentials required for public APIs
-const config = new Configuration({
-  baseUri: 'https://your-gally-instance.com/api/',
-  checkSSL: true,
-})
-
 // Use for search
-const searchManager = new SearchManager(config)
+const searchManager = new SearchManager({ baseUri })
 
 // Use for tracking
-const trackingManager = new TrackingEventManager(config)
+const trackingManager = new TrackingEventManager({ baseUri })
 ```
 
 ### Why No Credentials?
